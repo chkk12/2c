@@ -1,0 +1,42 @@
+<?php
+include "Myparam.inc.php";
+
+// Connexion à la base de données
+try {
+    $conn = new PDO('pgsql:host='.$HOST.';dbname='.$DBNAME, $USER, $PASS);
+} catch (PDOException $except) {
+    echo "Échec de la connexion : ".$except->getMessage();
+    exit();
+}
+if ($conn) {
+    echo "Connexion réussie !<br>";
+} else {
+    echo "Échec de la connexion.<br>";
+}
+
+// Requête SQL
+$requete = "SELECT * FROM SLAM ORDER BY dateEtud DESC";
+$req = $conn->query($requete);
+
+// Initialisation des variables
+$nblg = 0;
+$tabLang = [];
+
+if ($req) {
+    while ($donnees = $req->fetch(PDO::FETCH_ASSOC)) {
+        $enr = [
+            'titre'    => $donnees['titre'],
+            'dateEtud' => $donnees['dateEtud'],
+            'contenu'  => $donnees['contenu']
+        ];
+        $tabLang[] = $enr;
+    }
+    $nblg = count($tabLang);
+    $req->closeCursor();
+} else {
+    echo "Erreur dans la requête SQL";
+    exit();
+}
+
+// Inclusion de la vue
+require "vue.php";

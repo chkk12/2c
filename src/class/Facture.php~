@@ -1,0 +1,29 @@
+<?php
+
+class Facture {
+
+    private int $id;
+    private string $date;
+   private Client $client;
+
+   public function __construct($id, $date, $client) {
+       $this->id = $id;
+      $this->date = $date;
+       $this->client = $client;
+    }
+
+  public function getId() {
+        return $this->id;
+    }
+
+    public function getDate() {
+    return $this->date;
+    }
+
+ public function getClient() {
+        return $this->client;
+    }
+    
+}
+
+?>

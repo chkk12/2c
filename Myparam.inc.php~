@@ -1,0 +1,7 @@
+<?php
+// paramètres de connexion à la base
+$HOST = "localhost";
+$DBNAME = "1bts";
+$USER = "cchikh";
+$PASS = "Momopop51@"; 
+?>

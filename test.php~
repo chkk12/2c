@@ -1,0 +1,9 @@
+<?php
+include "Myparam.inc.php";
+
+try {
+    $conn = new PDO('pgsql:host='.$HOST.';dbname='.$DBNAME, $USER, $PASS);
+    echo "Connexion réussie !<br>";
+} catch (PDOException $e) {
+    die("Échec de la connexion : " . $e->getMessage());
+}

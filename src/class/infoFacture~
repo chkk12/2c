@@ -1,0 +1,70 @@
+<?php
+
+class infoFacture {
+
+    private int $id;
+    private string $date;
+    private string $client;
+    private string $ref;
+    private string $designation;
+    private string $type;
+    private int $quantite;
+    private float $totalHt;
+
+    // ----- CONSTRUCTEUR COMPLET -----
+    public function __construct(
+        int $id,
+        string $date,
+        string $client,
+        string $ref,
+        string $designation,
+        string $type,
+        int $quantite,
+        float $totalHt
+    ) {
+        $this->id = $id;
+        $this->date = $date;
+        $this->client = $client;
+        $this->ref = $ref;
+        $this->designation = $designation;
+        $this->type = $type;
+        $this->quantite = $quantite;
+        $this->totalHt = $totalHt;
+    }
+
+ 
+
+    public function getId(): int {
+        return $this->id;
+    }
+
+    public function getDate(): string {
+        return $this->date;
+    }
+
+    public function getClient(): string {
+        return $this->client;
+    }
+
+    public function getReference(): string {
+        return $this->ref;
+    }
+
+    public function getDesignation(): string {
+        return $this->designation;
+    }
+
+    public function getType(): string {
+        return $this->type;
+    }
+
+    public function getQuantite(): int {
+        return $this->quantite;
+    }
+
+    public function getTotalHt(): float {
+        return $this->totalHt;
+    }
+}
+
+?>

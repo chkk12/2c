@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Les langages de programmation en SLAM</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <h1>Les langages de programmation en SLAM</h1>
+    <p>Nombre de langages étudiés : <?php echo htmlspecialchars($nblg); ?></p>
+    <p>Ordre des apprentissages :</p>
+
+    <?php
+    foreach ($tabLang as $donnees) {
+    ?>
+        <div class="news">
+            <h3>
+                <?php echo htmlspecialchars($donnees['titre']); ?>
+                <em> étudié le <?php echo htmlspecialchars($donnees['dateetud']); ?></em>
+            </h3>
+            <p><?php echo htmlspecialchars($donnees['contenu']); ?></p>
+        </div>
+    <?php
+    }
+    ?>
+</body>
+</html>
